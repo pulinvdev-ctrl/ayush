@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayush Health Care Center - Ayurvedic Clinic</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #0a5f38;
+            --secondary: #d4af37;
+            --accent: #f8f1e5;
+            --text: #333333;
+            --light: #ffffff;
+        }
+
+        body {
+            background-color: #f9f9f9;
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--primary);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo h1 {
+            color: var(--light);
+            font-size: 1.8rem;
+            margin-left: 10px;
+        }
+
+        .logo-icon {
+            color: var(--secondary);
+            font-size: 2.5rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+
+        nav ul li a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--secondary);
+        }
+
+        /* Hero Section */
+        .hero {
+            background-color: var(--primary);
+            color: var(--light);
+            padding: 5rem 0;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: var(--primary);
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: var(--light);
+            transform: translateY(-3px);
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            color: var(--primary);
+            font-size: 2.2rem;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--secondary);
+        }
+
+        /* About Section */
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-placeholder {
+            flex: 1;
+            height: 300px;
+            background-color: var(--accent);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1.2rem;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .doctor-profile {
+            display: flex;
+            align-items: center;
+            margin-top: 2rem;
+            background: var(--accent);
+            padding: 1.5rem;
+            border-radius: 10px;
+        }
+
+        .doctor-icon {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin-right: 1.5rem;
+            background-color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: var(--secondary);
+        }
+
+        /* Services Section */
+        .services {
+            background-color: var(--accent);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background-color: var(--light);
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        /* Panchakarma Section */
+        .panchakarma {
+            background-color: var(--light);
+        }
+
+        .panchakarma-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .panchakarma-item {
+            background-color: var(--accent);
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            height: 200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .panchakarma-item i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        /* Testimonials Section */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background-color: var(--light);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '\201C';
+            font-size: 5rem;
+            color: var(--secondary);
+            position: absolute;
+            top: -10px;
+            left: 10px;
+            opacity: 0.2;
+        }
+
+        .testimonial-text {
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+
+        .author-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            margin-right: 1rem;
+            background-color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .author-details h4 {
+            color: var(--primary);
+        }
+
+        /* Appointment Section */
+        .appointment {
+            background-color: var(--primary);
+            color: var(--light);
+        }
+
+        .appointment .section-title h2 {
+            color: var(--light);
+        }
+
+        .appointment-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 5px;
+            background-color: rgba(255, 255, 255, 0.9);
+        }
+
+        .time-selection {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .time-selection select {
+            flex: 1;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: var(--light);
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+
+        .contact-info {
+            list-style: none;
+        }
+
+        .contact-info li {
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .contact-info i {
+            margin-right: 10px;
+            color: var(--secondary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--light);
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: var(--secondary);
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Domain Setup Instructions */
+        .domain-setup {
+            background-color: var(--accent);
+            padding: 3rem 0;
+            display: none; /* Hidden by default, can be shown if needed */
+        }
+
+        .domain-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .domain-step {
+            background-color: var(--light);
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .domain-step i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav ul {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            nav ul li {
+                margin: 0.5rem;
+            }
+
+            .about-content {
+                flex-direction: column;
+            }
+
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .time-selection {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .doctor-profile {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .doctor-icon {
+                margin-right: 0;
+                margin-bottom: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-spa logo-icon"></i>
+                <h1>Ayush Health Care Center</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#panchakarma">Panchakarma</a></li>
+                    <li><a href="#testimonials">Testimonials</a></li>
+                    <li><a href="#appointment">Book Appointment</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container hero-content">
+            <h2>Experience the Healing Power of Ayurveda</h2>
+            <p>At Ayush Health Care Center, we provide authentic Ayurvedic treatments to restore your health and wellbeing naturally.</p>
+            <a href="#appointment" class="btn">Book an Appointment</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>About Us</h2>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Ayush Health Care Center is a premier Ayurvedic clinic dedicated to providing traditional healing therapies with a modern approach. Our team of experienced Ayurvedic doctors and therapists are committed to helping you achieve optimal health through natural methods.</p>
+                    <p>We believe in the harmony of body, mind, and spirit, and our treatments are designed to restore this balance for lasting wellness.</p>
+                    
+                    <div class="doctor-profile">
+                        <div class="doctor-icon">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                        <div>
+                            <h3>Dr. Archana A P</h3>
+                            <p>Founder & Chief Ayurvedic Doctor</p>
+                            <p>With extensive experience in Ayurvedic medicine, Dr. Archana specializes in Panchakarma therapies and holistic treatment approaches.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-placeholder">
+                    <div>
+                        <i class="fas fa-spa" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                        <p>Ayurvedic Healing Center</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Services</h2>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>Panchakarma Therapy</h3>
+                    <p>Detoxification and rejuvenation therapy that eliminates toxins from the body and restores balance.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-stethoscope"></i>
+                    </div>
+                    <h3>Consultation</h3>
+                    <p>Comprehensive health assessment and personalized treatment plans from experienced doctors.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Special Cure</h3>
+                    <p>Targeted treatments for specific health conditions using specialized Ayurvedic approaches.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Panchakarma Section -->
+    <section id="panchakarma" class="panchakarma">
+        <div class="container">
+            <div class="section-title">
+                <h2>Panchakarma Treatments</h2>
+                <p>Experience the ancient healing techniques of Ayurveda</p>
+            </div>
+            <div class="panchakarma-grid">
+                <div class="panchakarma-item">
+                    <i class="fas fa-hands"></i>
+                    <h3>Abhyanga</h3>
+                    <p>Therapeutic oil massage</p>
+                </div>
+                <div class="panchakarma-item">
+                    <i class="fas fa-tint"></i>
+                    <h3>Shirodhara</h3>
+                    <p>Oil pouring therapy</p>
+                </div>
+                <div class="panchakarma-item">
+                    <i class="fas fa-wind"></i>
+                    <h3>Nasya</h3>
+                    <p>Nasal administration</p>
+                </div>
+                <div class="panchakarma-item">
+                    <i class="fas fa-bath"></i>
+                    <h3>Basti</h3>
+                    <p>Herbal enema therapy</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>Patient Testimonials</h2>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        <p>"Dr. Archana cured my chronic back pain in just 30 minutes! It was unbelievable. I had suffered for years and her treatment gave me immediate relief. A lot of thanks to the doctor!"</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-icon">BS</div>
+                        <div class="author-details">
+                            <h4>Belliappa S</h4>
+                            <p>Madikeri, Karnataka</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        <p>"The treatment for my digestive issues has been life-changing. The herbal medicines prescribed by Dr. Archana worked wonders without any side effects. Highly recommended!"</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-icon">SK</div>
+                        <div class="author-details">
+                            <h4>Santosh Kumar</h4>
+                            <p>Bengaluru, Karnataka</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        <p>"I came to Ayush with severe stress and anxiety issues. Dr. Archana's holistic approach including meditation and Ayurvedic treatments has transformed my life. I'm forever grateful."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-icon">DM</div>
+                        <div class="author-details">
+                            <h4>Dechamma M</h4>
+                            <p>Mysuru, Karnataka</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        <p>"The skin treatment I received at Ayush has completely cleared my psoriasis. Dr. Archana's natural approach without steroids has given me long-lasting results. Thank you doctor!"</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-icon">PG</div>
+                        <div class="author-details">
+                            <h4>Prakash Gowda</h4>
+                            <p>Hassan, Karnataka</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Appointment Section -->
+    <section id="appointment" class="appointment">
+        <div class="container">
+            <div class="section-title">
+                <h2>Book an Appointment</h2>
+            </div>
+            <div class="appointment-form">
+                <form id="booking-form">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email">
+                    </div>
+                    <div class="form-group">
+                        <label for="service">Service Required</label>
+                        <select id="service" required>
+                            <option value="">Select a service</option>
+                            <option value="Consultation">Consultation</option>
+                            <option value="Panchakarma">Panchakarma Therapy</option>
+                            <option value="Special Cure">Special Cure</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="date">Preferred Date</label>
+                        <input type="date" id="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="time">Preferred Time</label>
+                        <div class="time-selection">
+                            <select id="time" required>
+                                <option value="">Select time</option>
+                                <option value="09:00">09:00 AM</option>
+                                <option value="10:00">10:00 AM</option>
+                                <option value="11:00">11:00 AM</option>
+                                <option value="12:00">12:00 PM</option>
+                                <option value="14:00">02:00 PM</option>
+                                <option value="15:00">03:00 PM</option>
+                                <option value="16:00">04:00 PM</option>
+                                <option value="17:00">05:00 PM</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Additional Message</label>
+                        <textarea id="message" rows="3"></textarea>
+                    </div>
+                    <button type="submit" class="btn">Book Now</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Domain Setup Instructions (Hidden by default) -->
+    <section id="domain-setup" class="domain-setup">
+        <div class="container">
+            <div class="section-title">
+                <h2>How to Setup Your Domain</h2>
+                <p>Follow these steps to connect your domain name to this website</p>
+            </div>
+            <div class="domain-steps">
+                <div class="domain-step">
+                    <i class="fas fa-search"></i>
+                    <h3>1. Choose a Domain</h3>
+                    <p>Select and purchase a domain name from a registrar like GoDaddy or Namecheap</p>
+                </div>
+                <div class="domain-step">
+                    <i class="fas fa-server"></i>
+                    <h3>2. Get Hosting</h3>
+                    <p>Choose a web hosting provider that meets your needs and budget</p>
+                </div>
+                <div class="domain-step">
+                    <i class="fas fa-cog"></i>
+                    <h3>3. Configure DNS</h3>
+                    <p>Update your domain's DNS settings to point to your hosting provider</p>
+                </div>
+                <div class="domain-step">
+                    <i class="fas fa-upload"></i>
+                    <h3>4. Upload Website</h3>
+                    <p>Upload these HTML, CSS, and JS files to your hosting account</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-map-marker-alt"></i> Gonikoppal, Kodagu, Karnataka</li>
+                        <li><i class="fas fa-phone"></i> +91 9449186494</li>
+                        <li><i class="fas fa-envelope"></i> info@ayushhealthcare.com</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Opening Hours</h3>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-clock"></i> Monday - Friday: 9:00 AM - 6:00 PM</li>
+                        <li><i class="fas fa-clock"></i> Saturday: 9:00 AM - 4:00 PM</li>
+                        <li><i class="fas fa-clock"></i> Sunday: Emergency only</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Connect With Us</h3>
+                    <p>Follow us on social media for health tips and updates</p>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/ayushhealth.gonikoppal" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://g.co/kgs/5Qv93Ru" target="_blank"><i class="fab fa-google"></i></a>
+                        <a href="https://wa.me/919449186494" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Ayush Health Care Center. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Set minimum date to today
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('date').setAttribute('min', today);
+        
+        // Appointment form submission
+        document.getElementById('booking-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const service = document.getElementById('service').value;
+            const date = document.getElementById('date').value;
+            const time = document.getElementById('time').value;
+            
+            // Format date for display
+            const appointmentDate = new Date(date).toLocaleDateString('en-IN', {
+                weekday: 'short',
+                day: 'numeric',
+                month: 'short',
+                year: 'numeric'
+            });
+            
+            // Create WhatsApp message
+            const message = `Appointment on ${appointmentDate} timings: ${time} name: ${name} phone: ${phone} service: ${service}`;
+            const encodedMessage = encodeURIComponent(message);
+            
+            // Open WhatsApp with pre-filled message
+            window.open(`https://wa.me/917760193194?text=${encodedMessage}`, '_blank');
+            
+            // Show confirmation message
+            alert('Thank you for booking! We will contact you shortly to confirm your appointment.');
+            
+            // Reset form
+            document.getElementById('booking-form').reset();
+        });
+
+        // Function to show domain setup instructions if needed
+        function showDomainInstructions() {
+            document.getElementById('domain-setup').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
